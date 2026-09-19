@@ -3,9 +3,9 @@ import type { Metadata } from "next"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Muhammad Riyan - AI Software Engineer & Full Stack Developer",
+  title: "Muhammad Riyan | AI Full Stack Engineer",
   description:
-    "Portfolio of Muhammad Riyan, an AI Software Engineer and Full Stack Developer specializing in Flutter, Node.js, and AI/ML technologies.",
+    "Portfolio of Muhammad Riyan, an AI Full Stack Engineer who architects and ships production AI systems: LLM platforms, RAG and Text-to-SQL pipelines, real-time computer vision, and ML tooling.",
   generator: "Next.js",
 }
 

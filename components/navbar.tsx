@@ -70,8 +70,9 @@ export default function Navbar() {
   const navLinks = [
     { name: "Home", href: "#home" },
     { name: "About", href: "#about" },
-    { name: "Services", href: "#services" },
-    { name: "Work", href: "#work" },
+    { name: "Experience", href: "#experience" },
+    { name: "Expertise", href: "#expertise" },
+    { name: "Projects", href: "#projects" },
     { name: "Contact", href: "#contact" },
   ]
 
@@ -100,7 +101,7 @@ export default function Navbar() {
         {/* Logo */}
         <div className="text-2xl font-bold">
           <Link href="#home" onClick={(e) => scrollToSection(e, "#home")}>
-            MRiyan<span className="text-red-500">.</span>
+            Riyan<span className="text-cyan-500">.</span>
           </Link>
         </div>
 
