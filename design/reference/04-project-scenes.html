@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Static snapshot of the approved design board "Project-Scenes" (design canvas, Dec 2026). Reference only: the real implementation lives in app/ and components/. -->
+<meta charset="utf-8">
+<title>Project scenes and case study template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+li{margin:0 0 8px}
+</style>
+</head>
+<body>
+
+<div style="width:1440px; min-height:2200px; box-sizing:border-box; padding:72px 80px 80px; background:#EEF0F3; color:#0B0D12; font-family:'Inter Tight',system-ui,sans-serif; display:flex; flex-direction:column; gap:56px; font-size:15px; line-height:1.45">
+
+<header style="display:flex; flex-direction:column; gap:16px">
+<div style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.08em; color:#4A5060">PROJECT SCENES · FIRST IDEAS, REFINED WHEN YOU SEND DETAILS</div>
+<h1 style="margin:0; font-size:72px; line-height:0.95; letter-spacing:-0.045em; font-weight:600">Each project gets <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#2B3BFF">one</span> scene.</h1>
+<p style="margin:0; max-width:900px; font-size:20px; line-height:1.45; color:#2A2F3A">A scene shows how the system works, with one interaction. The point cloud takes each project's shape, so the home page and the case study feel like one world.</p>
+</header>
+
+<section style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px">
+
+<article style="background:#FFFFFF; border-radius:20px; overflow:hidden; display:flex; flex-direction:column">
+<div aria-hidden="true" style="height:200px; position:relative; background:#0B0D12">
+<div style="position:absolute; left:50%; top:50%; width:170px; height:170px; margin:-85px 0 0 -85px; border-radius:50%; background-image:radial-gradient(circle, #7C88FF 1.3px, transparent 1.8px); background-size:7px 7px; -webkit-mask-image:radial-gradient(circle, transparent 34%, #000 36%, #000 46%, transparent 50%); mask-image:radial-gradient(circle, transparent 34%, #000 36%, #000 46%, transparent 50%)"></div>
+<div style="position:absolute; left:16px; bottom:12px; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.06em; color:#9BA3B5">SHAPE: RING WITH FIVE LANES</div>
+</div>
+<div style="padding:24px; display:flex; flex-direction:column; gap:10px">
+<span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.08em; color:#4A5060">01 · SCENE: THE ROUTE</span>
+<h2 style="margin:0; font-size:26px; letter-spacing:-0.03em; font-weight:600">Enterprise AI Platform</h2>
+<p style="margin:0">A question enters the gateway ring and routes category, adapter, tenant to one of five providers. Switch a provider off and the fallback chain takes over. Ask again: a cache hit skips generation and a live cost counter drops.</p>
+<p style="margin:0; color:#4A5060"><b style="color:#0B0D12; font-weight:600">Proves</b> gateway design, fallbacks, the ~10x cost cut.</p>
+</div>
+</article>
+
+<article style="background:#FFFFFF; border-radius:20px; overflow:hidden; display:flex; flex-direction:column">
+<div aria-hidden="true" style="height:200px; position:relative; background:#0B0D12">
+<div style="position:absolute; left:50%; top:50%; width:150px; height:150px; margin:-75px 0 0 -75px; background-image:linear-gradient(#26304A, #26304A); background-size:12px 12px; background-repeat:space"></div>
+<div style="position:absolute; left:calc(50% - 45px); top:calc(50% - 60px); width:12px; height:12px; background:#7C88FF"></div>
+<div style="position:absolute; left:calc(50% + 15px); top:calc(50% - 15px); width:12px; height:12px; background:#7C88FF"></div>
+<div style="position:absolute; left:calc(50% - 15px); top:calc(50% + 30px); width:12px; height:12px; background:#7C88FF"></div>
+<div style="position:absolute; left:16px; bottom:12px; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.06em; color:#9BA3B5">SHAPE: FRUSTUM OVER A TILE WALL</div>
+</div>
+<div style="padding:24px; display:flex; flex-direction:column; gap:10px">
+<span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.08em; color:#4A5060">02 · SCENE: 100 CAMERAS</span>
+<h2 style="margin:0; font-size:26px; letter-spacing:-0.03em; font-weight:600">Factory Copilot</h2>
+<p style="margin:0">A wall of 100 tiles. A stream starts only for the tiles you look at, the way streams start only when someone is watching. Push the camera slider from 1 to 100; a full queue drops frames visibly instead of stalling. Detection boxes borrowed from direction C.</p>
+<p style="margin:0; color:#4A5060"><b style="color:#0B0D12; font-weight:600">Proves</b> streaming architecture, backpressure, scale.</p>
+</div>
+</article>
+
+<article style="background:#FFFFFF; border-radius:20px; overflow:hidden; display:flex; flex-direction:column">
+<div aria-hidden="true" style="height:200px; position:relative; background:#0B0D12">
+<div style="position:absolute; left:8%; right:8%; top:50%; height:70px; margin-top:-35px; background-image:linear-gradient(90deg, #26304A 0 48px, transparent 48px 58px); background-size:58px 100%; border-top:5px dotted #3A4562; border-bottom:5px dotted #3A4562"></div>
+<div style="position:absolute; left:calc(50% - 22px); top:calc(50% - 22px); width:40px; height:40px; border:2px solid #7C88FF"></div>
+<div style="position:absolute; left:16px; bottom:12px; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.06em; color:#9BA3B5">SHAPE: FILM STRIP</div>
+</div>
+<div style="padding:24px; display:flex; flex-direction:column; gap:10px">
+<span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.08em; color:#4A5060">03 · SCENE: FIX ONE BOX</span>
+<h2 style="margin:0; font-size:26px; letter-spacing:-0.03em; font-weight:600">VRT Annotation Tool</h2>
+<p style="margin:0">Scrub a video timeline; the model's pre-annotations appear as boxes. Drag one to correct it and the evaluation panel's confusion matrix updates.</p>
+<p style="margin:0; color:#4A5060"><b style="color:#0B0D12; font-weight:600">Proves</b> annotation UX, model in the loop, evaluation metrics.</p>
+</div>
+</article>
+
+<article style="background:#FFFFFF; border-radius:20px; overflow:hidden; display:flex; flex-direction:column">
+<div aria-hidden="true" style="height:200px; position:relative; background:#0B0D12; display:flex; align-items:center; justify-content:center; gap:14px">
+<div style="width:44px; height:44px; border:1.5px solid #7C88FF"></div><div style="width:24px; height:2px; background:#3A4562"></div><div style="width:44px; height:44px; border:1.5px solid #7C88FF"></div><div style="width:24px; height:2px; background:#3A4562"></div><div style="width:44px; height:44px; background-image:radial-gradient(circle, #7C88FF 1.2px, transparent 1.7px); background-size:6px 6px"></div>
+<div style="position:absolute; left:16px; bottom:12px; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.06em; color:#9BA3B5">SHAPE: LINKED BLOCKS</div>
+</div>
+<div style="padding:24px; display:flex; flex-direction:column; gap:10px">
+<span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.08em; color:#4A5060">04 · SCENE: CHAIN</span>
+<h2 style="margin:0; font-size:26px; letter-spacing:-0.03em; font-weight:600">ScholarChain</h2>
+<p style="margin:0">Points snap into blocks. A loan request passes through the smart contract and appends a block; then ask the RAG assistant a policy question.</p>
+<p style="margin:0; color:#4A5060"><b style="color:#0B0D12; font-weight:600">Proves</b> smart contracts plus retrieval.</p>
+</div>
+</article>
+
+<article style="background:#FFFFFF; border-radius:20px; overflow:hidden; display:flex; flex-direction:column">
+<div aria-hidden="true" style="height:200px; position:relative; background:#0B0D12">
+<svg width="400" height="200" style="position:absolute; left:0; top:0"><path d="M30 100 C 70 30, 100 170, 140 100 S 210 20, 250 100 S 320 160, 370 100" style="fill:none; stroke:#7C88FF; stroke-width:4; stroke-linecap:round; stroke-dasharray:0 9"></path></svg>
+<div style="position:absolute; left:16px; bottom:12px; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.06em; color:#9BA3B5">SHAPE: WAVEFORM RIBBON</div>
+</div>
+<div style="padding:24px; display:flex; flex-direction:column; gap:10px">
+<span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.08em; color:#4A5060">05 · SCENE: SAY IT</span>
+<h2 style="margin:0; font-size:26px; letter-spacing:-0.03em; font-weight:600">Vocal Aid</h2>
+<p style="margin:0">Optional microphone: your voice becomes a particle ribbon and gets an accuracy score. With the mic off, a sample clip plays instead.</p>
+<p style="margin:0; color:#4A5060"><b style="color:#0B0D12; font-weight:600">Proves</b> on-device ML, accessibility focus.</p>
+</div>
+</article>
+
+<article style="border:1.5px dashed #4A5060; border-radius:20px; padding:24px; display:flex; flex-direction:column; gap:12px; justify-content:center">
+<span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.08em; color:#4A5060">06 · THE NEXT ONE YOU SEND</span>
+<h2 style="margin:0; font-size:26px; letter-spacing:-0.03em; font-weight:600">Your next project</h2>
+<p style="margin:0">Each new project gets one shape for the cloud, one scene and one headline number.</p>
+<p style="margin:0; color:#2A2F3A">Also worth adding, if you can show them: the B2B outreach platform, the dealership ERP rebuild, the Sheetwright Excel workflow builder.</p>
+</article>
+
+</section>
+
+<section style="display:flex; flex-direction:column; gap:16px">
+<h2 style="margin:0; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; letter-spacing:0.08em; border-top:1px solid #0B0D12; padding-top:20px">CASE STUDY PAGE, TOP TO BOTTOM</h2>
+<div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px">
+<div style="background:#FFFFFF; border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:8px"><span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#2B3BFF">01</span><b style="font-size:18px; font-weight:600">Cover</b><span>Title, a one-line outcome, the scene running behind it.</span></div>
+<div style="background:#FFFFFF; border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:8px"><span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#2B3BFF">02</span><b style="font-size:18px; font-weight:600">Meta row</b><span>Role, period, organisation, team size, stack.</span></div>
+<div style="background:#FFFFFF; border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:8px"><span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#2B3BFF">03</span><b style="font-size:18px; font-weight:600">Problem</b><span>What was broken or missing, in three sentences.</span></div>
+<div style="background:#FFFFFF; border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:8px"><span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#2B3BFF">04</span><b style="font-size:18px; font-weight:600">Architecture</b><span>Interactive system diagram in HTML; click a node for its detail.</span></div>
+<div style="background:#FFFFFF; border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:8px"><span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#2B3BFF">05</span><b style="font-size:18px; font-weight:600">Signature scene</b><span>The one interaction from the cards above.</span></div>
+<div style="background:#FFFFFF; border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:8px"><span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#2B3BFF">06</span><b style="font-size:18px; font-weight:600">Results</b><span>Three or four real numbers, large.</span></div>
+<div style="background:#FFFFFF; border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:8px"><span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#2B3BFF">07</span><b style="font-size:18px; font-weight:600">Decisions</b><span>Two or three trade-offs: what you chose, what you rejected, why.</span></div>
+<div style="background:#FFFFFF; border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:8px"><span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#2B3BFF">08</span><b style="font-size:18px; font-weight:600">Next project</b><span>Teaser at the bottom; the cloud takes the next shape as you scroll.</span></div>
+</div>
+</section>
+
+<section style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:48px; background:#0B0D12; color:#EEF0F3; border-radius:20px; padding:40px 48px">
+<div style="display:flex; flex-direction:column; gap:12px">
+<span style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.08em; color:#9BA3B5">WHEN YOU SEND A PROJECT</span>
+<div style="font-size:40px; line-height:1.05; letter-spacing:-0.04em; font-weight:600">What I need from <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#7C88FF">you.</span></div>
+</div>
+<ul style="margin:0; padding-left:18px; font-size:16px; color:#DDE1E8">
+<li>The one-line outcome and the problem it solved.</li>
+<li>Your role, team size and dates.</li>
+<li>Architecture: services, data stores, main flows. A rough sketch is fine.</li>
+<li>Three or four numbers you are allowed to publish.</li>
+<li>Screens or recordings you can show, or a note that it stays abstract.</li>
+<li>Two or three decisions you are proud of, and one you would change.</li>
+</ul>
+</section>
+
+</div>
+</body>
+</html>

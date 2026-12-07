@@ -11,7 +11,7 @@ export const profile = {
   github: "https://github.com/Riyan-Dev",
   linkedin: "https://www.linkedin.com/in/muhammad-riyan-aslam-7b2340188",
   calendly: "https://calendly.com/riyan20riyan/quickchat",
-  cv: "/portfolio/cv.pdf",
+  cv: "/cv.pdf",
   summary: [
     "I architect and build AI platforms that run in production: LLM gateways, retrieval and Text-to-SQL pipelines, real-time computer-vision streaming, and the data and evaluation tooling that sits behind the models.",
     "At VisionRD I lead the Enterprise AI platform and a team of six engineers. Before that I rebuilt the software stack of Factory Copilot, a wearable-camera inspection system, and built the annotation and evaluation platform used to train its models.",
@@ -46,7 +46,7 @@ export const experience: Experience[] = [
     period: "Mar 2026 - Present",
     location: "Islamabad, Pakistan",
     type: "Full-time",
-    logo: "/portfolio/visionrd.jpeg",
+    logo: "/visionrd.jpeg",
     summary:
       "Promoted to lead VisionRD's Enterprise AI platform. Own architecture, technical direction, delivery pipelines, and code quality for a team of six engineers.",
     highlights: [
@@ -65,7 +65,7 @@ export const experience: Experience[] = [
     period: "Jun 2025 - Feb 2026",
     location: "Islamabad, Pakistan",
     type: "Full-time",
-    logo: "/portfolio/visionrd.jpeg",
+    logo: "/visionrd.jpeg",
     summary:
       "Built the software side of VisionRD's computer-vision products end to end: real-time wearable streaming, GPU inference, and the annotation and evaluation tooling behind the models.",
     highlights: [
@@ -83,7 +83,7 @@ export const experience: Experience[] = [
     period: "Feb 2025 - Jun 2025",
     location: "Islamabad, Pakistan",
     type: "Apprenticeship",
-    logo: "/portfolio/cowlar.png",
+    logo: "/cowlar.png",
     summary: "Full-stack feature work on a Node.js and Vue.js product with a focus on database performance.",
     highlights: [
       "Optimized MongoDB aggregation pipelines, cutting query execution time from 10s to 1.4s.",
@@ -98,7 +98,7 @@ export const experience: Experience[] = [
     period: "Jun 2024 - Aug 2024",
     location: "Remote",
     type: "Internship",
-    logo: "/portfolio/quest.jpeg",
+    logo: "/quest.jpeg",
     summary: "Backend and automation work integrating LLMs into production services.",
     highlights: [
       "Built secure FastAPI services and integrated LLMs into production backends within four weeks.",
@@ -113,7 +113,7 @@ export const experience: Experience[] = [
     period: "Apr 2024 - Jul 2024",
     location: "Islamabad, Pakistan",
     type: "Contract",
-    logo: "/portfolio/lancers.jpeg",
+    logo: "/lancers.jpeg",
     summary: "Cross-platform mobile app with AI-backed matchmaking.",
     highlights: [
       "Built a Flutter app on a three-tier architecture with AI matchmaking models served via Flask.",
@@ -292,3 +292,88 @@ export const skills: Record<string, string[]> = {
   "Data and Infrastructure": ["PostgreSQL", "TimescaleDB", "pgvector", "MongoDB", "Redis", "ChromaDB", "MinIO", "Docker", "Kong", "GitHub Actions", "Prometheus", "Grafana"],
   "Streaming and Edge": ["ffmpeg", "rpicam", "TCP/UDP/MPEG-TS", "Python multiprocessing", "Raspberry Pi"],
 }
+
+// ---------------------------------------------------------------------------
+// v2 additions: data the Latent Space design needs on top of the content above.
+// ---------------------------------------------------------------------------
+
+export type ClusterId = "llm" | "cv" | "fullstack" | "data" | "mlops" | "leadership"
+
+/**
+ * Real numbers only. Shown one at a time while the page descends from the clusters
+ * into the orb (components/site/ProofDescent.tsx); a static grid without WebGL.
+ * `motion` picks each number's animation; `from` / `to` / `decimals` drive its counter.
+ */
+export type ProofMotion = "zoom" | "streams" | "rise" | "countdown" | "team"
+export const proof: { value: string; label: string; motion: ProofMotion; from?: number; to?: number; decimals?: number }[] = [
+  { value: "~10×", label: "lower per-query LLM cost", motion: "zoom", from: 1, to: 10 },
+  { value: "1 → 100", label: "concurrent wearable streams", motion: "streams", from: 1, to: 100 },
+  { value: "3–4×", label: "GPU utilisation from batched inference", motion: "rise" },
+  { value: "10s → 1.4s", label: "MongoDB aggregation time", motion: "countdown", from: 10, to: 1.4, decimals: 1 },
+  { value: "6", label: "engineers led on the Enterprise AI platform", motion: "team", from: 0, to: 6 },
+]
+
+export type ProjectShape = "ring" | "tiles" | "film" | "blocks" | "wave"
+
+/** Per-project design data: home cluster, cloud shape and signature scene. */
+export const projectMeta: Record<
+  string,
+  { cluster: ClusterId; shape: ProjectShape; scene: string; sceneTitle: string; proves: string }
+> = {
+  "enterprise-ai": {
+    cluster: "llm",
+    shape: "ring",
+    sceneTitle: "The route",
+    scene:
+      "A question enters the gateway ring and routes category, adapter, tenant to one of five providers. Switch a provider off and the fallback chain takes over. Ask again: a cache hit skips generation and a live cost counter drops.",
+    proves: "Gateway design, fallbacks, the ~10x cost cut.",
+  },
+  "factory-copilot": {
+    cluster: "cv",
+    shape: "tiles",
+    sceneTitle: "100 cameras",
+    scene:
+      "A wall of 100 tiles. A stream starts only for the tiles you look at. Push the camera slider from 1 to 100; a full queue drops frames visibly instead of stalling.",
+    proves: "Streaming architecture, backpressure, scale.",
+  },
+  "vrt-annotation-tool": {
+    cluster: "mlops",
+    shape: "film",
+    sceneTitle: "Fix one box",
+    scene:
+      "Scrub a video timeline; the model's pre-annotations appear as boxes. Drag one to correct it and the evaluation panel's confusion matrix updates.",
+    proves: "Annotation UX, model in the loop, evaluation metrics.",
+  },
+  scholarchain: {
+    cluster: "fullstack",
+    shape: "blocks",
+    sceneTitle: "Chain",
+    scene:
+      "Points snap into blocks. A loan request passes through the smart contract and appends a block; then ask the RAG assistant a policy question.",
+    proves: "Smart contracts plus retrieval.",
+  },
+  "vocal-aid": {
+    cluster: "fullstack",
+    shape: "wave",
+    sceneTitle: "Say it",
+    scene:
+      "Optional microphone: your voice becomes a particle ribbon and gets an accuracy score. With the mic off, a sample clip plays instead.",
+    proves: "On-device ML, accessibility focus.",
+  },
+}
+
+/** Which cluster each role belongs to (used by Ask retrieval). */
+export const experienceCluster: Record<string, ClusterId> = {
+  "visionrd-lead": "leadership",
+  "visionrd-ai": "cv",
+  cowlar: "data",
+  techquest: "llm",
+  lancers: "fullstack",
+}
+
+/** Versions of this site. v1 is archived as static files in public/v1 (see design/V1-ARCHIVE.md). */
+export const siteVersions = [
+  { version: "v2", name: "Latent Space", period: "Dec 2026 – present", href: "/" },
+  { version: "v1", name: "First portfolio", period: "Jul 2025 – Dec 2026", href: "/v1/" },
+] as const
+

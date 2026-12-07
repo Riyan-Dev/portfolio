@@ -1,126 +1,163 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+/* public/v1 is the archived v1 site; its old class names must not leak into this build. */
+@source not "../public/v1";
 
-@layer base {
-  :root {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
+/* ------------------------------------------------------------------
+   Design tokens: direction B, "Latent Space".
+   Source of truth for colour, type, radius and motion. See design/HANDOFF.md.
+   ------------------------------------------------------------------ */
+@theme {
+  /* "Go deeper": the whole site lives in the cave. Black ground, light text,
+     accents taken from the orb (lilac for text and states, the pink-blue gradient for CTAs). */
+  --color-paper: #050608; /* page background (cave black) */
+  --color-card: #0d1016; /* raised surface */
+  --color-ink: #eef0f3; /* primary text */
+  --color-ink-2: #c9ced8;
+  --color-muted: #9ba3b5;
+  --color-faint: #5d6475; /* decorative only: fails 4.5:1 for body text */
+  --color-hairline: #262a33;
+  --color-accent: #c9b8ff; /* orb lilac: accent text, scores, the "retrieved" state */
+  --color-orb-pink: #ff3dd8;
+  --color-orb-blue: #3d7bff;
+  --color-orb-violet: #b46bff;
 
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snappy: cubic-bezier(0.35, 0, 0, 1);
+  --ease-ui: cubic-bezier(0.4, 0, 0.1, 1);
+  --ease-quad-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
+  --radius-card: 20px;
+}
 
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
+/* The orb's colours as a fill: primary buttons. Dark text keeps 5:1+ on every stop. */
+@utility bg-orb {
+  background-image: linear-gradient(110deg, var(--color-orb-blue), var(--color-orb-violet) 45%, var(--color-orb-pink) 80%, var(--color-orb-violet));
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  color: var(--color-paper);
+  transition: background-position 600ms var(--ease-expo-out);
+  &:hover {
+    background-position: 100% 50%;
   }
 }
 
+/* The orb's colours as text: the one accent word per headline. */
+@utility text-orb {
+  background-image: linear-gradient(100deg, var(--color-accent), var(--color-orb-pink) 55%, var(--color-orb-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.06em; /* italic overhang would be clipped */
+}
+
+@utility container-site {
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+
+/* Mono micro-label used for indices, HUD text and scores. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 @layer base {
-  * {
-    @apply border-border;
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
   body {
-    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background: var(--color-orb-violet);
+    color: var(--color-paper);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }
 
-/* Custom scrollbar styles */
-::-webkit-scrollbar {
-  width: 12px;
-}
-
-::-webkit-scrollbar-track {
-  background: #1a1a1a;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #8b5cf6, #06b6d4);
-  border-radius: 6px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #7c3aed, #0891b2);
-}
-
-/* For Firefox */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #06b6d4 #1a1a1a;
-}
-
-@keyframes glitch {
-  0% {
-    clip-path: inset(50% 0 30% 0);
-    transform: translate(-5px, 0);
+@layer components {
+  /* A cluster of dots drawn in CSS. Used as the no-WebGL / reduced-motion
+     poster for the point cloud and as small cluster glyphs on cards. */
+  .dot-cluster {
+    --dot: var(--color-ink);
+    --gap: 8px;
+    --size: 1.2px;
+    --core: 22%;
+    border-radius: 9999px;
+    background-image: radial-gradient(circle, var(--dot) var(--size), transparent calc(var(--size) + 0.5px));
+    background-size: var(--gap) var(--gap);
+    -webkit-mask-image: radial-gradient(circle, #000 var(--core), transparent 68%);
+    mask-image: radial-gradient(circle, #000 var(--core), transparent 68%);
   }
-  20% {
-    clip-path: inset(15% 0 65% 0);
-    transform: translate(5px, 0);
+  .dot-ring {
+    -webkit-mask-image: radial-gradient(circle, transparent 34%, #000 36%, #000 46%, transparent 50%);
+    mask-image: radial-gradient(circle, transparent 34%, #000 36%, #000 46%, transparent 50%);
   }
-  40% {
-    clip-path: inset(45% 0 40% 0);
-    transform: translate(-5px, 0);
+  .dot-grid-bg {
+    background-image: radial-gradient(#1c2029 1px, transparent 1.3px);
+    background-size: 24px 24px;
   }
-  60% {
-    clip-path: inset(25% 0 60% 0);
-    transform: translate(5px, 0);
+  /* Corner brackets that mark the "retrieved" state. */
+  .brackets {
+    position: relative;
   }
-  80% {
-    clip-path: inset(55% 0 30% 0);
-    transform: translate(-5px, 0);
+  .brackets::before,
+  .brackets::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--color-accent), var(--color-accent)) top left / 16px 1.5px,
+      linear-gradient(var(--color-accent), var(--color-accent)) top left / 1.5px 16px,
+      linear-gradient(var(--color-accent), var(--color-accent)) top right / 16px 1.5px,
+      linear-gradient(var(--color-accent), var(--color-accent)) top right / 1.5px 16px;
+    background-repeat: no-repeat;
   }
-  100% {
-    clip-path: inset(50% 0 30% 0);
-    transform: translate(0);
+  .brackets::after {
+    transform: scaleY(-1);
   }
 }
 
-.glitch {
-  animation: glitch 1s infinite;
-  position: relative;
+/* SplitText line masks: room for descenders under tight display leading. */
+.split-line-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 
-.glitch::before,
-.glitch::after {
-  content: attr(data-text);
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
-.glitch::before {
-  left: 2px;
-  text-shadow: -2px 0 #8b5cf6;
-  clip: rect(24px, 550px, 90px, 0);
-  animation: glitch-anim 2s infinite linear alternate-reverse;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
-
-.glitch::after {
-  left: -2px;
-  text-shadow: -2px 0 #06b6d4;
-  clip: rect(85px, 550px, 140px, 0);
-  animation: glitch-anim 2s infinite linear alternate-reverse;
-}
-
-

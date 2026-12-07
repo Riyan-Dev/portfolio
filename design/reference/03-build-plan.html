@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Static snapshot of the approved design board "Build-Plan" (design canvas, Dec 2026). Reference only: the real implementation lives in app/ and components/. -->
+<meta charset="utf-8">
+<title>Build plan: Latent Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+li{margin:0 0 8px}
+</style>
+</head>
+<body>
+
+<div style="width:1440px; min-height:3420px; box-sizing:border-box; padding:72px 80px 80px; background:#EEF0F3; color:#0B0D12; font-family:'Inter Tight',system-ui,sans-serif; display:flex; flex-direction:column; gap:56px; font-size:14px; line-height:1.45">
+
+<header style="display:flex; flex-direction:column; gap:16px">
+<div style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.08em; color:#4A5060">BUILD PLAN · DIRECTION B · LATENT SPACE</div>
+<h1 style="margin:0; font-size:72px; line-height:0.95; letter-spacing:-0.045em; font-weight:600">How it gets <span style="font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#2B3BFF">built.</span></h1>
+<p style="margin:0; max-width:900px; font-size:20px; line-height:1.45; color:#2A2F3A">Hybrid tier: real HTML content with one persistent WebGL canvas behind it. Sized for a solo build next to your job: about 9 weeks to launch, then one case study per week as you send details. All durations are estimates.</p>
+</header>
+
+<section style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:32px; border-top:1px solid #0B0D12; padding-top:20px">
+<div><h2 style="margin:0 0 10px; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; letter-spacing:0.08em">01 · METAPHOR</h2><p style="margin:0; font-size:16px">Your work is an embedding space. Every project, role and skill is a point; visitors move through it and can query it.</p></div>
+<div><h2 style="margin:0 0 10px; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; letter-spacing:0.08em">02 · SIGNATURE MOMENT</h2><p style="margin:0; font-size:16px">Ask a question: the cloud flows, the nearest project cluster lights up inside corner brackets with its score, and opens as a card.</p></div>
+<div><h2 style="margin:0 0 10px; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; letter-spacing:0.08em">03 · WHERE IT RECURS</h2><p style="margin:0; font-size:16px">Loader (points condense), hero, transitions (camera flies between clusters), case studies (cloud takes the project's shape), 404 (points scatter: "vector not found"), footer (points form the hovered link's icon).</p></div>
+</section>
+
+<section style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:48px">
+<div>
+<h2 style="margin:0 0 12px; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; letter-spacing:0.08em; border-top:1px solid #0B0D12; padding-top:20px">04 · SITEMAP</h2>
+<div style="display:grid; grid-template-columns:150px minmax(0, 1fr); font-size:15px">
+<div style="border-top:1px solid #C9CED8; padding:10px 0; font-family:'JetBrains Mono',monospace; font-size:13px">/</div><div style="border-top:1px solid #C9CED8; padding:10px 0">Hero and Ask, proof numbers, about, six clusters, selected work, changelog, education and stack, contact.</div>
+<div style="border-top:1px solid #C9CED8; padding:10px 0; font-family:'JetBrains Mono',monospace; font-size:13px">/work/[slug]</div><div style="border-top:1px solid #C9CED8; padding:10px 0">One case study per project. Five today, grows as you send details.</div>
+<div style="border-top:1px solid #C9CED8; padding:10px 0; font-family:'JetBrains Mono',monospace; font-size:13px">/ask</div><div style="border-top:1px solid #C9CED8; padding:10px 0">Full-screen Ask with streamed answers and sources (phase 2).</div>
+<div style="border-top:1px solid #C9CED8; padding:10px 0; font-family:'JetBrains Mono',monospace; font-size:13px">/lab</div><div style="border-top:1px solid #C9CED8; padding:10px 0">Small WebGL and AI experiments. Optional, later.</div>
+<div style="border-top:1px solid #C9CED8; padding:10px 0; font-family:'JetBrains Mono',monospace; font-size:13px">/cv</div><div style="border-top:1px solid #C9CED8; padding:10px 0">Print-friendly page plus the PDF.</div>
+<div style="border-top:1px solid #C9CED8; border-bottom:1px solid #C9CED8; padding:10px 0; font-family:'JetBrains Mono',monospace; font-size:13px">404</div><div style="border-top:1px solid #C9CED8; border-bottom:1px solid #C9CED8; padding:10px 0">Points scatter; Ask box offered as the way back.</div>
+</div>
+</div>
+<div>
+<h2 style="margin:0 0 12px; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; letter-spacing:0.08em; border-top:1px solid #0B0D12; padding-top:20px">05 · LOADER, TRANSITIONS, MENU, CURSOR, SOUND</h2>
+<ul style="margin:0; padding-left:18px; font-size:15px">
+<li>Loader: mono "INDEXING 64%" with real progress (fonts and point data). Hard cap 2.5s with a Skip link; not shown on return visits.</li>
+<li>Home to case study: the project's cluster expands to fill the screen, the cover fades in with the cloud already in the project's shape (about 900ms).</li>
+<li>Menu: a stack of cards top-right (links, Ask, contact). MENU becomes CLOSE.</li>
+<li>Cursor: the system cursor. Over the cloud only, a small ring names the cluster under it.</li>
+<li>Sound: off by default; soft ticks on retrieve and hover; the choice is remembered.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2 style="margin:0 0 12px; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; letter-spacing:0.08em; border-top:1px solid #0B0D12; padding-top:20px">06 · SECTION SPECS (HOME)</h2>
+<div style="display:grid; grid-template-columns:130px repeat(5, minmax(0, 1fr)); column-gap:20px">
+<div style="padding:10px 0; font-family:'JetBrains Mono',monospace; font-size:11px; color:#4A5060">SECTION</div><div style="padding:10px 0; font-family:'JetBrains Mono',monospace; font-size:11px; color:#4A5060">LAYOUT</div><div style="padding:10px 0; font-family:'JetBrains Mono',monospace; font-size:11px; color:#4A5060">MOTION</div><div style="padding:10px 0; font-family:'JetBrains Mono',monospace; font-size:11px; color:#4A5060">INTERACTION</div><div style="padding:10px 0; font-family:'JetBrains Mono',monospace; font-size:11px; color:#4A5060">WEBGL / ASSETS</div><div style="padding:10px 0; font-family:'JetBrains Mono',monospace; font-size:11px; color:#4A5060">PHONE</div>
+
+<div style="border-top:1px solid #C9CED8; padding:12px 0; font-weight:600">Hero</div><div style="border-top:1px solid #C9CED8; padding:12px 0">Text on cols 1–6, cloud on 7–12.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">Headline lines rise from masks, 60ms stagger, expo-out 900ms. Cloud drifts on curl noise.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">Ask: type, cloud flows to the nearest cluster (800ms, snappy), result rows decode into text.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">GPU point cloud, 40k points, pixel ratio capped at 1.5.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">Text first; 360px cloud band below with 12k points; results without the flight.</div>
+
+<div style="border-top:1px solid #C9CED8; padding:12px 0; font-weight:600">Proof</div><div style="border-top:1px solid #C9CED8; padding:12px 0">Five equal columns.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">Numbers count up once on enter, 600ms quad-out.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">None.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">None.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">Two columns.</div>
+
+<div style="border-top:1px solid #C9CED8; padding:12px 0; font-weight:600">About</div><div style="border-top:1px solid #C9CED8; padding:12px 0">Label column plus nine content columns.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">Words go from grey to ink as you scroll (scrubbed, linear).</div><div style="border-top:1px solid #C9CED8; padding:12px 0">None.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">Cloud dims to 30%.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">Same, shorter scrub.</div>
+
+<div style="border-top:1px solid #C9CED8; padding:12px 0; font-weight:600">Clusters</div><div style="border-top:1px solid #C9CED8; padding:12px 0">Pinned for about three screens; card grid underneath.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">Camera flies cluster to cluster (scrubbed); each card's text fades in at its stop.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">Click a card to jump the camera to its cluster.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">Cloud regroups into six clusters.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">No pin: stacked cards, still cloud.</div>
+
+<div style="border-top:1px solid #C9CED8; padding:12px 0; font-weight:600">Selected work</div><div style="border-top:1px solid #C9CED8; padding:12px 0">One large card, two medium, then a list.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">Cards rise 40px and fade in, 700ms expo-out, 80ms stagger.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">Hover: cloud takes the project's shape behind the card (500ms); arrow slides in.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">One shape target per project, about 20–60KB each, loaded per section.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">Tap opens the case study; no morph.</div>
+
+<div style="border-top:1px solid #C9CED8; padding:12px 0; font-weight:600">Changelog</div><div style="border-top:1px solid #C9CED8; padding:12px 0">Full-width rows.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">Hairlines draw left to right, 400ms.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">Row hover fills the version tag with cobalt.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">None.</div><div style="border-top:1px solid #C9CED8; padding:12px 0">Rows stack.</div>
+
+<div style="border-top:1px solid #C9CED8; border-bottom:1px solid #C9CED8; padding:12px 0; font-weight:600">Contact</div><div style="border-top:1px solid #C9CED8; border-bottom:1px solid #C9CED8; padding:12px 0">Dark chapter, giant wordmark.</div><div style="border-top:1px solid #C9CED8; border-bottom:1px solid #C9CED8; padding:12px 0">Background goes paper to ink over one screen (scrubbed).</div><div style="border-top:1px solid #C9CED8; border-bottom:1px solid #C9CED8; padding:12px 0">Hover a link: points form its icon.</div><div style="border-top:1px solid #C9CED8; border-bottom:1px solid #C9CED8; padding:12px 0">Four icon targets.</div><div style="border-top:1px solid #C9CED8; border-bottom:1px solid #C9CED8; padding:12px 0">Static icon, no morph.</div>
+</div>
+</section>
+
+<section style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:48px">
+<div>
+<h2 style="margin:0 0 16px; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; letter-spacing:0.08em; border-top:1px solid #0B0D12; padding-top:20px">07 · DESIGN TOKENS</h2>
+<div style="display:flex; flex-direction:column; gap:10px; margin-bottom:20px">
+<div style="display:flex; align-items:baseline; gap:16px; border-bottom:1px solid #C9CED8; padding-bottom:10px"><span style="font-size:44px; font-weight:600; letter-spacing:-0.045em; line-height:1">Display</span><span style="color:#4A5060">Inter Tight 600 · 92 / 72 / 56 / 44 / 32 · line-height 0.94–1.0 · tracking −4.5%</span></div>
+<div style="display:flex; align-items:baseline; gap:16px; border-bottom:1px solid #C9CED8; padding-bottom:10px"><span style="font-family:'Instrument Serif',serif; font-style:italic; font-size:44px; line-height:1; color:#2B3BFF">Accent</span><span style="color:#4A5060">Instrument Serif italic · one word per headline, never more</span></div>
+<div style="display:flex; align-items:baseline; gap:16px; border-bottom:1px solid #C9CED8; padding-bottom:10px"><span style="font-size:18px">Body text</span><span style="color:#4A5060">Inter Tight 400/500 · 19 / 16 / 15 · line-height 1.45–1.5</span></div>
+<div style="display:flex; align-items:baseline; gap:16px; border-bottom:1px solid #C9CED8; padding-bottom:10px"><span style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.08em">LABEL · 0.91</span><span style="color:#4A5060">JetBrains Mono 11–12 caps · +8% tracking · HUD, scores, indices</span></div>
+</div>
+<div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px">
+<div style="display:flex; flex-direction:column; gap:6px"><div style="height:56px; border-radius:10px; background:#EEF0F3; border:1px solid #C9CED8"></div><span style="font-family:'JetBrains Mono',monospace; font-size:11px">PAPER #EEF0F3</span></div>
+<div style="display:flex; flex-direction:column; gap:6px"><div style="height:56px; border-radius:10px; background:#FFFFFF; border:1px solid #C9CED8"></div><span style="font-family:'JetBrains Mono',monospace; font-size:11px">CARD #FFFFFF</span></div>
+<div style="display:flex; flex-direction:column; gap:6px"><div style="height:56px; border-radius:10px; background:#0B0D12"></div><span style="font-family:'JetBrains Mono',monospace; font-size:11px">INK #0B0D12</span></div>
+<div style="display:flex; flex-direction:column; gap:6px"><div style="height:56px; border-radius:10px; background:#2B3BFF"></div><span style="font-family:'JetBrains Mono',monospace; font-size:11px">COBALT #2B3BFF</span></div>
+<div style="display:flex; flex-direction:column; gap:6px"><div style="height:56px; border-radius:10px; background:#2A2F3A"></div><span style="font-family:'JetBrains Mono',monospace; font-size:11px">INK-2 #2A2F3A</span></div>
+<div style="display:flex; flex-direction:column; gap:6px"><div style="height:56px; border-radius:10px; background:#4A5060"></div><span style="font-family:'JetBrains Mono',monospace; font-size:11px">MUTED #4A5060</span></div>
+<div style="display:flex; flex-direction:column; gap:6px"><div style="height:56px; border-radius:10px; background:#C9CED8"></div><span style="font-family:'JetBrains Mono',monospace; font-size:11px">HAIRLINE #C9CED8</span></div>
+<div style="display:flex; flex-direction:column; gap:6px"><div style="height:56px; border-radius:10px; background:#7C88FF"></div><span style="font-family:'JetBrains Mono',monospace; font-size:11px">COBALT ON INK #7C88FF</span></div>
+</div>
+<ul style="margin:20px 0 0; padding-left:18px; font-size:15px">
+<li>Cobalt only on CTAs, the accent word, scores and the retrieved state.</li>
+<li>Radius: 16–20 cards, 10 inputs, full pills. Corner brackets mark "retrieved".</li>
+<li>8px spacing base; 112px between sections; 56px outer margin desktop, 20px phone; 12 columns, 24px gutter.</li>
+<li>Dot grid at 24px on paper; no gradients, no glow.</li>
+</ul>
+</div>
+<div>
+<h2 style="margin:0 0 16px; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; letter-spacing:0.08em; border-top:1px solid #0B0D12; padding-top:20px">08 · MOTION TOKENS</h2>
+<div style="display:grid; grid-template-columns:110px 220px minmax(0, 1fr); font-size:14px">
+<div style="border-top:1px solid #C9CED8; padding:10px 0; font-weight:600">expo-out</div><div style="border-top:1px solid #C9CED8; padding:10px 0; font-family:'JetBrains Mono',monospace; font-size:12px">0.16, 1, 0.3, 1</div><div style="border-top:1px solid #C9CED8; padding:10px 0">Reveals and cards entering, 700–900ms.</div>
+<div style="border-top:1px solid #C9CED8; padding:10px 0; font-weight:600">snappy</div><div style="border-top:1px solid #C9CED8; padding:10px 0; font-family:'JetBrains Mono',monospace; font-size:12px">0.35, 0, 0, 1</div><div style="border-top:1px solid #C9CED8; padding:10px 0">Camera and cloud moves, 600–1000ms.</div>
+<div style="border-top:1px solid #C9CED8; padding:10px 0; font-weight:600">ui</div><div style="border-top:1px solid #C9CED8; padding:10px 0; font-family:'JetBrains Mono',monospace; font-size:12px">0.4, 0, 0.1, 1</div><div style="border-top:1px solid #C9CED8; padding:10px 0">Hover, pills, menu, 150–300ms.</div>
+<div style="border-top:1px solid #C9CED8; padding:10px 0; font-weight:600">quad-out</div><div style="border-top:1px solid #C9CED8; padding:10px 0; font-family:'JetBrains Mono',monospace; font-size:12px">0.25, 0.46, 0.45, 0.94</div><div style="border-top:1px solid #C9CED8; padding:10px 0">Small fades and counters, 300–600ms.</div>
+<div style="border-top:1px solid #C9CED8; border-bottom:1px solid #C9CED8; padding:10px 0; font-weight:600">linear</div><div style="border-top:1px solid #C9CED8; border-bottom:1px solid #C9CED8; padding:10px 0; font-family:'JetBrains Mono',monospace; font-size:12px">none</div><div style="border-top:1px solid #C9CED8; border-bottom:1px solid #C9CED8; padding:10px 0">Scrubbed scroll and idle noise only.</div>
+</div>
+<ul style="margin:20px 0 0; padding-left:18px; font-size:15px">
+<li>Stagger: lines 60ms, words 30ms, cards 80ms. A whole chain stays under 600ms.</li>
+<li>One focal motion at a time; the cloud calms while text reveals.</li>
+<li>Scrub for story (clusters, about, footer); trigger for content (cards, numbers), and it must never block reading.</li>
+<li>Reduced motion: no smooth scroll, pin or scrub; the cloud is a still frame; 200ms crossfades only.</li>
+</ul>
+</div>
+</section>
+
+<section style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:48px">
+<div>
+<h2 style="margin:0 0 12px; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; letter-spacing:0.08em; border-top:1px solid #0B0D12; padding-top:20px">09 · WEBGL AND ASSETS</h2>
+<div style="display:grid; grid-template-columns:140px minmax(0, 1fr) 150px; column-gap:16px; font-size:14px">
+<div style="border-top:1px solid #C9CED8; padding:10px 0; font-weight:600">Point cloud</div><div style="border-top:1px solid #C9CED8; padding:10px 0">three.js GPU simulation (ping-pong render targets), curl-noise idle, blends between shape targets.</div><div style="border-top:1px solid #C9CED8; padding:10px 0; color:#4A5060">40k / 12k points; under 4ms GPU per frame</div>
+<div style="border-top:1px solid #C9CED8; padding:10px 0; font-weight:600">Shape targets</div><div style="border-top:1px solid #C9CED8; padding:10px 0">Point sets sampled from an SVG or GLB per project, saved as Float16 binaries.</div><div style="border-top:1px solid #C9CED8; padding:10px 0; color:#4A5060">20–60KB each, lazy</div>
+<div style="border-top:1px solid #C9CED8; padding:10px 0; font-weight:600">Embeddings</div><div style="border-top:1px solid #C9CED8; padding:10px 0">Build-time script embeds every project, role and highlight; int8 JSON; cosine search in the browser.</div><div style="border-top:1px solid #C9CED8; padding:10px 0; color:#4A5060">about 150KB; no server for v1</div>
+<div style="border-top:1px solid #C9CED8; padding:10px 0; font-weight:600">Ask v2</div><div style="border-top:1px solid #C9CED8; padding:10px 0">Edge function calls your own LLM gateway; streamed answer with sources and a live cost and latency readout.</div><div style="border-top:1px solid #C9CED8; padding:10px 0; color:#4A5060">rate limit, daily budget cap, cache</div>
+<div style="border-top:1px solid #C9CED8; padding:10px 0; font-weight:600">Fonts</div><div style="border-top:1px solid #C9CED8; padding:10px 0">Three families, Latin subset, woff2, preloaded.</div><div style="border-top:1px solid #C9CED8; padding:10px 0; color:#4A5060">under 180KB</div>
+<div style="border-top:1px solid #C9CED8; border-bottom:1px solid #C9CED8; padding:10px 0; font-weight:600">Sound</div><div style="border-top:1px solid #C9CED8; border-bottom:1px solid #C9CED8; padding:10px 0">Optional: 4–6 short UI sounds after the first click.</div><div style="border-top:1px solid #C9CED8; border-bottom:1px solid #C9CED8; padding:10px 0; color:#4A5060">under 120KB total</div>
+</div>
+</div>
+<div>
+<h2 style="margin:0 0 12px; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; letter-spacing:0.08em; border-top:1px solid #0B0D12; padding-top:20px">10 · STACK</h2>
+<ul style="margin:0; padding-left:18px; font-size:15px">
+<li>Next.js 15 App Router, pages rendered on the server or at build time. This fixes today's empty pages for crawlers and link previews.</li>
+<li>React Three Fiber with custom GLSL for the particle simulation (or plain three.js if you want full control).</li>
+<li>GSAP with ScrollTrigger and SplitText; Lenis for smooth scroll.</li>
+<li>Content: keep lib/content.ts for data; add one MDX file per case study.</li>
+<li>Hosting: Vercel or Cloudflare Pages. GitHub Pages is fine for v1, but Ask v2 needs an edge function.</li>
+<li>Analytics: Plausible or Umami, with events for Ask queries, case-study opens, call and email clicks.</li>
+<li>Dev tools: lil-gui for tuning, Lighthouse CI, Playwright visual checks.</li>
+</ul>
+</div>
+</section>
+
+<section style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:40px">
+<div>
+<h2 style="margin:0 0 12px; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; letter-spacing:0.08em; border-top:1px solid #0B0D12; padding-top:20px">11 · BUDGETS AND FALLBACKS</h2>
+<ul style="margin:0; padding-left:18px; font-size:15px">
+<li>First meaningful view under 2.5s on 4G: HTML, CSS and fonts first; the WebGL chunk loads after first paint.</li>
+<li>JavaScript before 3D under 200KB gzip; the 3D chunk under 250KB gzip.</li>
+<li>60fps target; pixel ratio capped at 1.5; canvas paused when off-screen or the tab is hidden.</li>
+<li>No WebGL or a low-power device: a still image of the cloud, and everything else works.</li>
+<li>Ask works by keyboard; results are real links, announced with aria-live.</li>
+<li>Full meta, per-page share images, Person structured data.</li>
+</ul>
+</div>
+<div>
+<h2 style="margin:0 0 12px; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; letter-spacing:0.08em; border-top:1px solid #0B0D12; padding-top:20px">12 · PHASES (ESTIMATE, SOLO)</h2>
+<div style="display:grid; grid-template-columns:70px minmax(0, 1fr); font-size:15px">
+<div style="border-top:1px solid #C9CED8; padding:9px 0; font-family:'JetBrains Mono',monospace; font-size:12px; color:#2B3BFF">WK 1</div><div style="border-top:1px solid #C9CED8; padding:9px 0">Content audit, copy rewrite, direction locked.</div>
+<div style="border-top:1px solid #C9CED8; padding:9px 0; font-family:'JetBrains Mono',monospace; font-size:12px; color:#2B3BFF">WK 2–3</div><div style="border-top:1px solid #C9CED8; padding:9px 0">Tokens and the full HTML site, server-rendered. Shippable on its own.</div>
+<div style="border-top:1px solid #C9CED8; padding:9px 0; font-family:'JetBrains Mono',monospace; font-size:12px; color:#2B3BFF">WK 3–5</div><div style="border-top:1px solid #C9CED8; padding:9px 0">Particle engine, loader, hero, clusters, project shapes.</div>
+<div style="border-top:1px solid #C9CED8; padding:9px 0; font-family:'JetBrains Mono',monospace; font-size:12px; color:#2B3BFF">WK 6</div><div style="border-top:1px solid #C9CED8; padding:9px 0">Ask v1: build-time embeddings, retrieval in the browser.</div>
+<div style="border-top:1px solid #C9CED8; padding:9px 0; font-family:'JetBrains Mono',monospace; font-size:12px; color:#2B3BFF">WK 7–8</div><div style="border-top:1px solid #C9CED8; padding:9px 0">Case study template, first two case studies.</div>
+<div style="border-top:1px solid #C9CED8; padding:9px 0; font-family:'JetBrains Mono',monospace; font-size:12px; color:#2B3BFF">WK 9</div><div style="border-top:1px solid #C9CED8; padding:9px 0">Performance, accessibility, fallbacks, launch.</div>
+<div style="border-top:1px solid #C9CED8; border-bottom:1px solid #C9CED8; padding:9px 0; font-family:'JetBrains Mono',monospace; font-size:12px; color:#2B3BFF">THEN</div><div style="border-top:1px solid #C9CED8; border-bottom:1px solid #C9CED8; padding:9px 0">One case study a week; Ask v2 through your gateway.</div>
+</div>
+</div>
+<div>
+<h2 style="margin:0 0 12px; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; letter-spacing:0.08em; border-top:1px solid #0B0D12; padding-top:20px">13 · RISKS</h2>
+<ul style="margin:0; padding-left:18px; font-size:15px">
+<li>Particle performance on low-end Android: tiered point counts and the still-image fallback.</li>
+<li>Ask abuse or cost: v1 makes no model calls; v2 is rate-limited with a daily budget cap.</li>
+<li>Client confidentiality: case studies show architecture and outcomes, no client data or screenshots without approval.</li>
+<li>Scope creep: one signature scene per case study, never more.</li>
+<li>Time: phase 1 ships a complete site, so the 3D can land later without blocking launch.</li>
+</ul>
+</div>
+</section>
+
+</div>
+</body>
+</html>
