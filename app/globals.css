@@ -161,3 +161,125 @@ html.lenis body {
     scroll-behavior: auto !important;
   }
 }
+
+/* About stack: the logo strip drifts left forever; edges fade out. Still with reduced motion. */
+.stack-marquee-wrap {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.stack-marquee {
+  animation: stack-marquee 80s linear infinite;
+}
+@keyframes stack-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack-marquee {
+    animation: none;
+  }
+}
+
+/* About, "How I work": the small drawings on each card (components/about/SkillVisual.tsx). */
+.sv { color: var(--color-muted); overflow: visible; }
+.sv-faint { stroke: currentColor; opacity: 0.35; }
+.sv-box { stroke: currentColor; fill: var(--color-card); }
+.sv-node { stroke: currentColor; fill: var(--color-card); }
+.sv-code { fill: currentColor; opacity: 0.45; }
+.sv-arrow { stroke: var(--color-orb-pink); }
+.sv-packet {
+  stroke: var(--color-orb-pink);
+  stroke-width: 2.2;
+  stroke-dasharray: 8 92;
+  stroke-dashoffset: 8;
+  animation: sv-travel 2.6s linear infinite;
+}
+@keyframes sv-travel { to { stroke-dashoffset: -92; } }
+.sv-comet {
+  stroke-width: 2.6;
+  stroke-dasharray: 22 78;
+  stroke-dashoffset: 22;
+  animation: sv-comet 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes sv-comet { to { stroke-dashoffset: -78; } }
+/* A node lights as the packet arrives at it, then fades. */
+.sv-blink { animation: sv-blink 2.6s linear infinite; }
+@keyframes sv-blink {
+  0% { fill: var(--color-orb-blue); }
+  22%, 92% { fill: var(--color-card); }
+  100% { fill: var(--color-orb-blue); }
+}
+.sv-blink-stroke { animation: sv-blink-stroke 2.7s linear infinite; }
+@keyframes sv-blink-stroke {
+  0%, 38% { stroke: currentColor; }
+  48% { stroke: var(--color-orb-pink); }
+  62%, 100% { stroke: currentColor; }
+}
+.sv-ring {
+  stroke: var(--color-orb-pink);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sv-ring 2.6s ease-out infinite;
+}
+@keyframes sv-ring {
+  from { opacity: 0.8; transform: scale(1); }
+  to { opacity: 0; transform: scale(2.2); }
+}
+.sv-shrink {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sv-shrink 4.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+@keyframes sv-shrink {
+  0%, 12% { transform: scaleY(1); }
+  45%, 86% { transform: scaleY(0.1); }
+  100% { transform: scaleY(1); }
+}
+.sv-scan { fill: var(--color-accent); opacity: 0.08; animation: sv-scan 3.72s linear infinite; }
+@keyframes sv-scan { from { transform: translateY(0); } to { transform: translateY(120px); } }
+.sv-check { stroke: var(--color-orb-blue); stroke-width: 2; opacity: 0; animation: sv-check 3.72s linear infinite; }
+@keyframes sv-check {
+  0% { opacity: 0; }
+  4%, 80% { opacity: 1; }
+  92%, 100% { opacity: 0; }
+}
+.sv-old { fill: var(--color-orb-pink); opacity: 0.7; animation: sv-old 3.72s linear infinite; }
+@keyframes sv-old {
+  0%, 30% { opacity: 0.7; }
+  40%, 90% { opacity: 0; }
+  100% { opacity: 0.7; }
+}
+.sv-new { fill: var(--color-orb-blue); opacity: 0; animation: sv-new 3.72s linear infinite; }
+@keyframes sv-new {
+  0%, 30% { opacity: 0; }
+  40%, 90% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+.sv-medal {
+  fill-opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sv-medal 5s ease-out infinite;
+}
+@keyframes sv-medal {
+  0% { fill-opacity: 0; transform: scale(0.6); }
+  6% { fill-opacity: 1; transform: scale(1.15); }
+  12% { transform: scale(1); }
+  70% { fill-opacity: 1; }
+  85%, 100% { fill-opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv * { animation: none !important; }
+  .sv-packet, .sv-scan, .sv-old, .sv-ring { opacity: 0; }
+  .sv-comet { stroke-dasharray: none; }
+  .sv-check, .sv-medal { opacity: 1; fill-opacity: 1; }
+  .sv-new { opacity: 0.9; }
+  .sv-shrink { transform: scaleY(0.1); }
+}
+
+/* About: with motion on, the message section slides up over the last 60vh of the pinned
+   hero, so the hero's card fades out while the text rises in (AboutHero sets data-motion). */
+[data-about-hero][data-motion] + section {
+  margin-top: -60vh;
+}

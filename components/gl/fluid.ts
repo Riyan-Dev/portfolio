@@ -240,6 +240,11 @@ export class Fluid {
     return this.dye.read.texture
   }
 
+  /** The current velocity field (xy, sim units), e.g. to bend other things with the flow. */
+  get velocityTexture() {
+    return this.velocity.read.texture
+  }
+
   private size(res: number, w: number, h: number): [number, number] {
     const a = w / h
     return a >= 1 ? [Math.round(res * a), res] : [res, Math.round(res / a)]

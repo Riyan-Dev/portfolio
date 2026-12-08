@@ -1,7 +1,6 @@
 import * as THREE from "three"
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js"
 import { clusters } from "@/lib/clusters"
-import type { ClusterId } from "@/lib/content"
+import { shapeGeometries } from "@/lib/shape-geometry"
 import { glowTexture, iridescentMaterial } from "./iridescent"
 import { localCenter } from "./world"
 
@@ -9,7 +8,8 @@ import { localCenter } from "./world"
  * Solid versions of the "solid" shape set (lib/shapes.ts), in the orb's iridescent finish.
  * Each cluster's dots condense onto its figure's surface; once they are there the solid
  * fades in underneath, the dots step back to a faint shimmer, and a halo and a coloured
- * light switch on. Dimensions match lib/shapes.ts exactly (local units, axis-aligned);
+ * light switch on. The geometry comes from lib/shape-geometry.ts, the same surfaces the
+ * dots are scattered over (local units, axis-aligned);
  * the isometric tilt and spin match isometric() in shaders.ts.
  */
 
@@ -20,43 +20,6 @@ export const SOLID_SCALE = 1.9
 /** Shape progress at which the solid starts / finishes fading in. */
 export const REVEAL_FROM = 0.5
 export const REVEAL_TO = 0.92
-
-class Helix extends THREE.Curve<THREE.Vector3> {
-  constructor(
-    private R: number,
-    private height: number,
-    private turns: number,
-  ) {
-    super()
-  }
-  getPoint(t: number, target = new THREE.Vector3()) {
-    const a = Math.PI * 2 * this.turns * t
-    return target.set(this.R * Math.cos(a), -this.height / 2 + this.height * t, this.R * Math.sin(a))
-  }
-}
-
-function geometriesFor(id: ClusterId): THREE.BufferGeometry[] {
-  switch (id) {
-    case "llm":
-      return [new THREE.TorusGeometry(0.72, 0.3, 48, 128).rotateX(Math.PI / 2)]
-    case "cv":
-      return [new THREE.IcosahedronGeometry(1, 0)] // detail 0 keeps flat facets
-    case "fullstack":
-      return [new RoundedBoxGeometry(1.44, 1.44, 1.44, 3, 0.08)]
-    case "data":
-      return [new THREE.CylinderGeometry(0.62, 0.62, 1.56, 72, 1)]
-    case "mlops": {
-      const helix = new Helix(0.56, 1.7, 2.6)
-      const cap = (t: number) => {
-        const p = helix.getPoint(t)
-        return new THREE.SphereGeometry(0.15, 24, 16).translate(p.x, p.y, p.z)
-      }
-      return [new THREE.TubeGeometry(helix, 320, 0.15, 24, false), cap(0), cap(1)]
-    }
-    case "leadership":
-      return [new THREE.ConeGeometry(0.72, 1.55, 72, 1)]
-  }
-}
 
 export type SolidShapes = {
   object: THREE.Group
@@ -77,7 +40,7 @@ export function createSolidShapes(): SolidShapes {
     holder.scale.setScalar(c.spread * SOLID_SCALE)
     holder.rotation.order = "XYZ"
     holder.visible = false
-    const meshes = geometriesFor(c.id).map((g) => {
+    const meshes = shapeGeometries(c.id).map((g) => {
       const m = new THREE.Mesh(g, material)
       m.renderOrder = 1 // after the halo, before the dots
       holder.add(m)

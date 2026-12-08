@@ -377,3 +377,29 @@ export const siteVersions = [
   { version: "v1", name: "First portfolio", period: "Jul 2025 – Dec 2026", href: "/v1/" },
 ] as const
 
+
+// ---------------------------------------------------------------------------
+// /about: a dedicated page. Copy here is a DRAFT to rewrite in your own words;
+// every soft skill points at something already true elsewhere in this file.
+// ---------------------------------------------------------------------------
+export const aboutPage = {
+  photo: "/about/riyan-portrait.webp",
+  // Revealed over the head by the pointer's fluid; helmet-glow holds its neon linings (r) and their halo (g).
+  helmet: "/about/helmet.webp",
+  helmetGlow: "/about/helmet-glow.webp",
+  role: "Full Stack AI Engineer",
+  /** The two giant rows that slide behind the portrait as it shrinks into a card. */
+  marquee: ["Full Stack AI Engineer", "I build AI systems that hold up in production"],
+  now: { label: "Now", line: "Lead Product Engineer", place: "VisionRD" },
+  message: "Message from Riyan",
+  /** Soft skills as word pairs (serif word over sans word), each with its evidence. */
+  // visual: the small animated drawing on each card (components/about/SkillVisual.tsx).
+  softSkills: [
+    { verb: "Leading", noun: "Teams", proof: "Leads a team of six engineers on VisionRD's Enterprise AI platform.", visual: "team" },
+    { verb: "Owning", noun: "Architecture", proof: "Owns the platform's architecture, service conventions and delivery pipeline.", visual: "architecture" },
+    { verb: "Shipping", noun: "End to end", proof: "Sole engineer on Factory Copilot: backend, frontend, streaming and inference.", visual: "pipeline" },
+    { verb: "Spending", noun: "Wisely", proof: "Cut per-query LLM cost by about 10× with gateways and hybrid caching.", visual: "cost" },
+    { verb: "Reviewing", noun: "Code", proof: "Code review and refactoring as everyday practice for a multi-engineer team.", visual: "review" },
+    { verb: "Learning", noun: "Relentlessly", proof: "Graduated Summa Cum Laude with a 3.94 CGPA and six gold medals.", visual: "medals" },
+  ],
+}

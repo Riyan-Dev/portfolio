@@ -1,4 +1,5 @@
 import type { ClusterId } from "./content"
+import { shapeGeometries, surfaceSampler } from "./shape-geometry"
 
 /**
  * Figures the clusters assemble into on hover (and at each tour stop).
@@ -30,7 +31,6 @@ export type ShapeSet = "solid" | "wire"
 
 export const SHAPE_SET: ShapeSet = "solid"
 
-const TAU = Math.PI * 2
 const norm = (v: V3): V3 => {
   const l = Math.hypot(v[0], v[1], v[2]) || 1
   return [v[0] / l, v[1] / l, v[2] / l]
@@ -42,31 +42,18 @@ const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
 // Solid set
 // ---------------------------------------------------------------------------
 
-/** 01 LLM platforms: a torus, the gateway ring every request passes through. */
-function torus(): SurfaceShape {
-  const R = 0.72
-  const r = 0.3
-  return {
-    kind: "surface",
-    name: "Torus",
-    sample(rand) {
-      // Rejection sampling keeps density even (the outer rim has more area).
-      for (;;) {
-        const u = rand() * TAU
-        const v = rand() * TAU
-        if (rand() * (R + r) <= R + r * Math.cos(v)) {
-          const c = R + r * Math.cos(v)
-          return {
-            p: [c * Math.cos(u), r * Math.sin(v), c * Math.sin(u)],
-            n: [Math.cos(v) * Math.cos(u), Math.sin(v), Math.cos(v) * Math.sin(u)],
-          }
-        }
-      }
-    },
-  }
+/**
+ * 01–05: sampled from the same geometry SolidShapes renders (lib/shape-geometry.ts), so the
+ * dots sit exactly on the solid: chat bubble, camera, stack, database, neural network.
+ */
+function fromGeometry(id: ClusterId, name: string): SurfaceShape {
+  const geometries = shapeGeometries(id)
+  const sample = surfaceSampler(geometries)
+  for (const g of geometries) g.dispose()
+  return { kind: "surface", name, sample }
 }
 
-/** 02 Vision and streaming: a faceted icosahedron, a compound eye. */
+/** 06 Leadership: a faceted icosahedron, many faces held in one shape (was the vision figure). */
 function icosahedron(): SurfaceShape {
   const t = (1 + Math.sqrt(5)) / 2
   const v: V3[] = (
@@ -105,101 +92,6 @@ function icosahedron(): SurfaceShape {
         p: [w0 * v[a][0] + w1 * v[b][0] + w2 * v[c][0], w0 * v[a][1] + w1 * v[b][1] + w2 * v[c][1], w0 * v[a][2] + w1 * v[b][2] + w2 * v[c][2]],
         n: normals[f], // flat per face, so the facets show in the shading
       }
-    },
-  }
-}
-
-/** 03 Full stack: a cube, the solid block everything is built from. */
-function solidCube(): SurfaceShape {
-  const h = 0.72
-  const corners: V3[] = []
-  for (const x of [-h, h]) for (const y of [-h, h]) for (const z of [-h, h]) corners.push([x, y, z])
-  return {
-    kind: "surface",
-    name: "Cube",
-    vertices: corners,
-    sample(rand) {
-      const face = Math.floor(rand() * 6) % 6
-      const axis = face >> 1
-      const sign = face & 1 ? 1 : -1
-      const a = (rand() * 2 - 1) * h
-      const b = (rand() * 2 - 1) * h
-      const p: V3 = axis === 0 ? [sign * h, a, b] : axis === 1 ? [a, sign * h, b] : [a, b, sign * h]
-      const n: V3 = axis === 0 ? [sign, 0, 0] : axis === 1 ? [0, sign, 0] : [0, 0, sign]
-      return { p, n }
-    },
-  }
-}
-
-/** 04 Data and infra: a cylinder, the database symbol. */
-function cylinder(): SurfaceShape {
-  const r = 0.62
-  const h = 0.78
-  const side = TAU * r * 2 * h
-  const caps = 2 * Math.PI * r * r
-  return {
-    kind: "surface",
-    name: "Cylinder",
-    sample(rand) {
-      const a = rand() * TAU
-      if (rand() * (side + caps) < side) {
-        return { p: [r * Math.cos(a), (rand() * 2 - 1) * h, r * Math.sin(a)], n: [Math.cos(a), 0, Math.sin(a)] }
-      }
-      const top = rand() < 0.5
-      const rr = r * Math.sqrt(rand())
-      return { p: [rr * Math.cos(a), top ? h : -h, rr * Math.sin(a)], n: [0, top ? 1 : -1, 0] }
-    },
-  }
-}
-
-/** 05 ML tooling: a coil, the training loop going round and round. */
-function coil(): SurfaceShape {
-  const turns = 2.6
-  const R = 0.56
-  const tube = 0.15
-  const height = 1.7
-  return {
-    kind: "surface",
-    name: "Coil",
-    sample(rand) {
-      const t = rand()
-      const ang = TAU * turns * t
-      const c: V3 = [R * Math.cos(ang), -height / 2 + height * t, R * Math.sin(ang)]
-      // Frame: N points out from the axis (perpendicular to the helix tangent), B = T × N.
-      const T = norm([-R * Math.sin(ang) * TAU * turns, height, R * Math.cos(ang) * TAU * turns])
-      const N: V3 = [Math.cos(ang), 0, Math.sin(ang)]
-      const B = cross(T, N)
-      const psi = rand() * TAU
-      const n: V3 = [Math.cos(psi) * N[0] + Math.sin(psi) * B[0], Math.cos(psi) * N[1] + Math.sin(psi) * B[1], Math.cos(psi) * N[2] + Math.sin(psi) * B[2]]
-      return { p: [c[0] + tube * n[0], c[1] + tube * n[1], c[2] + tube * n[2]], n }
-    },
-  }
-}
-
-/** 06 Leadership: a cone, pointing the way. */
-function cone(): SurfaceShape {
-  const r = 0.72
-  const h = 1.55
-  const apex = h / 2
-  const slant = Math.hypot(r, h)
-  const lateral = Math.PI * r * slant
-  const base = Math.PI * r * r
-  return {
-    kind: "surface",
-    name: "Cone",
-    vertices: [[0, apex, 0]],
-    sample(rand) {
-      const a = rand() * TAU
-      if (rand() * (lateral + base) < lateral) {
-        const s = Math.sqrt(rand()) // more area towards the base
-        const rr = r * s
-        return {
-          p: [rr * Math.cos(a), apex - h * s, rr * Math.sin(a)],
-          n: norm([h * Math.cos(a), r, h * Math.sin(a)]),
-        }
-      }
-      const rr = r * Math.sqrt(rand())
-      return { p: [rr * Math.cos(a), -apex, rr * Math.sin(a)], n: [0, -1, 0] }
     },
   }
 }
@@ -300,7 +192,14 @@ function hub(): WireShape {
 }
 
 export const shapeSets: Record<ShapeSet, Record<ClusterId, Shape>> = {
-  solid: { llm: torus(), cv: icosahedron(), fullstack: solidCube(), data: cylinder(), mlops: coil(), leadership: cone() },
+  solid: {
+    llm: fromGeometry("llm", "Chat bubble"),
+    cv: fromGeometry("cv", "Camera"),
+    fullstack: fromGeometry("fullstack", "Stack"),
+    data: fromGeometry("data", "Database"),
+    mlops: fromGeometry("mlops", "Neural network"),
+    leadership: icosahedron(),
+  },
   wire: { llm: nested(), cv: frames(), fullstack: layers(), data: lattice(), mlops: harness(), leadership: hub() },
 }
 

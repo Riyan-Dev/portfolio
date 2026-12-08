@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { profile } from "@/lib/content"
 import ScrubWords from "@/components/motion/ScrubWords"
 
@@ -10,6 +11,14 @@ export default function About() {
           {profile.summary[0]}
         </ScrubWords>
         <p className="max-w-[720px] text-lg leading-normal text-ink-2">{profile.summary[2]}</p>
+        <Link
+          href="/about/"
+          className="group flex w-fit items-center gap-3 rounded-full border border-ink/40 px-5 py-3 text-[15px] font-medium transition-colors duration-200 ease-ui hover:border-ink"
+        >
+          <span aria-hidden className="size-[7px] rounded-full bg-orb-pink" />
+          More about me
+          <span aria-hidden className="transition-transform duration-300 ease-expo-out group-hover:translate-x-1">→</span>
+        </Link>
       </div>
     </section>
   )
